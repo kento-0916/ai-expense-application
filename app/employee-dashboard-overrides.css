@@ -1,0 +1,1 @@
+.employee-table-select{grid-template-columns:1.05fr .98fr 1.38fr .78fr .95fr;gap:8px;align-items:center;min-height:57px;padding:10px 15px}.employee-table-select>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:620px){.employee-table-select{min-width:510px}}

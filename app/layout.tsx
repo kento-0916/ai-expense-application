@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './wide-layout.css';
 import './application-detail.css';
+import './employee-dashboard.css';
+import './employee-dashboard-overrides.css';
 
 export const metadata: Metadata = {
   title: '経費申請',
