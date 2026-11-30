@@ -19,6 +19,14 @@ export default async function ApplicationDetail({ params, searchParams }: { para
     .eq('id', id)
     .maybeSingle();
   if (!application) notFound();
+  const receiptIds = application.expense_receipts.map((receipt) => receipt.id);
+  const { data: reasonEvents } = receiptIds.length
+    ? await supabase.from('receipt_workflow_events').select('receipt_id,reason,to_status,created_at').in('receipt_id', receiptIds).in('to_status', ['returned', 'rejected']).order('created_at', { ascending: false })
+    : { data: [] };
+  const reasonByReceipt = new Map<string, string>();
+  for (const event of reasonEvents ?? []) {
+    if (event.reason && !reasonByReceipt.has(event.receipt_id)) reasonByReceipt.set(event.receipt_id, event.reason);
+  }
   const receipts = await Promise.all(application.expense_receipts.map(async (receipt) => ({
     ...receipt,
     receipt_attachments: await Promise.all((receipt.receipt_attachments ?? []).map(async (attachment) => {
@@ -53,6 +61,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
                   <div><dt>経費分類</dt><dd>{receipt.category}</dd></div>
                   <div><dt>用途</dt><dd>{receipt.purpose}</dd></div>
                 </dl>
+                {['returned', 'rejected'].includes(receipt.status) && <section className={`review-reason ${receipt.status}`}><b>{receipt.status === 'returned' ? '差戻しの理由' : '却下の理由'}</b><p>{reasonByReceipt.get(receipt.id) ?? '管理担当からの理由は記録されていません。'}</p></section>}
                 <div className="application-detail-receipt-actions"><AiReadButton receiptId={receipt.id}/>{receipt.status === 'returned' && <form action={resubmitReceipt}><input type="hidden" name="application_id" value={application.id}/><input type="hidden" name="receipt_id" value={receipt.id}/><button className="resubmit-button">修正後に再提出</button></form>}</div>
               </div>
               {receipt.status === 'returned' && <form className="returned-edit-form" action={updateReturnedReceipt}><input type="hidden" name="application_id" value={application.id}/><input type="hidden" name="receipt_id" value={receipt.id}/><label>日付<input name="expense_date" type="date" defaultValue={receipt.expense_date} required/></label><label>金額<input name="amount_yen" type="number" min="1" defaultValue={receipt.amount_yen} required/></label><label>分類<select name="category" defaultValue={receipt.category} required>{['交通費','備品','印刷','郵送','会議室'].map((category) => <option key={category}>{category}</option>)}</select></label><label>用途<textarea name="purpose" defaultValue={receipt.purpose} required/></label><button type="submit">修正を保存</button></form>}

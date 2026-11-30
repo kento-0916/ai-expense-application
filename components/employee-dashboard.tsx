@@ -61,7 +61,7 @@ export function EmployeeDashboard({ profile, applications }: { profile: Profile;
   return <main className="employee-shell">
     <aside className="employee-nav">
       <Link className="employee-brand" href="/dashboard">経費申請</Link>
-      <nav aria-label="社員用メニュー"><Link className="employee-nav-link active" href="/dashboard"><span aria-hidden>▧</span>経費申請</Link><a className="employee-nav-link" href="#my-applications"><span aria-hidden>☷</span>自分の申請</a></nav>
+      <nav aria-label="社員用メニュー"><Link className="employee-nav-link" href={selected ? `/applications/${selected.id}` : '/applications/new'}><span aria-hidden>▧</span>経費申請</Link><Link className="employee-nav-link active" href="/dashboard#my-applications"><span aria-hidden>☷</span>自分の申請</Link></nav>
       <div className="employee-user"><span>{profile.full_name.slice(0, 1)}</span><div><b>{profile.full_name}</b><small>社員</small></div><form action={signOut}><button aria-label="ログアウト" title="ログアウト">↪</button></form></div>
     </aside>
     <section className="employee-content">
