@@ -139,8 +139,8 @@ begin
       end if;
       v_next_status := 'final_approved';
     when 'settle' then
-      if v_actor_role <> 'accounting' or v_receipt.status <> 'final_approved' then
-        raise exception '精算の対象ではありません';
+      if v_actor_role not in ('accounting', 'president') or v_receipt.status <> 'final_approved' then
+        raise exception '振込完了にできる対象ではありません';
       end if;
       v_next_status := 'settled';
     when 'return' then

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { Profile } from '@/types/profile';
 import { signOut } from '@/app/dashboard/actions';
+import { ApplicationWorkflow } from '@/components/application-workflow';
 
 type Attachment = { original_filename: string; mime_type: string; signed_url: string | null };
 type Receipt = { id: string; amount_yen: number; expense_date: string; category: string; purpose: string; status: string; receipt_attachments: Attachment[] };
@@ -72,6 +73,7 @@ export function ManagerApplicationsPage({ profile, applications, applicants }: {
         <aside className="manager-application-review-detail">
           {selected ? <><header><div><p className="eyebrow">APPLICATION DETAIL</p><h2>申請-{String(numberById.get(selected.id) ?? 0).padStart(3, '0')}</h2><p>{applicantById.get(selected.applicant_id) ?? '申請者未設定'} が申請</p></div><Link href={`/applications/${selected.id}`}>詳細画面を開く　›</Link></header>
             <section className="manager-application-summary"><div><span>申請名</span><b>{selected.title}</b></div><div><span>申請日</span><b>{formatDate(selected.created_at)}</b></div><div><span>合計金額</span><strong>{money(selected.expense_receipts.reduce((sum, receipt) => sum + receipt.amount_yen, 0))}</strong></div></section>
+            <ApplicationWorkflow receipts={selected.expense_receipts} />
             <section className="manager-review-receipts"><h3>領収書と入力内容を確認</h3><p>添付画像とAI読取後の入力値を照合してください。</p>{selected.expense_receipts.map((receipt, index) => { const attachment = receipt.receipt_attachments[0]; const image = attachment?.mime_type.startsWith('image/'); return <article key={receipt.id}><div className="manager-large-receipt">{image && attachment?.signed_url ? <a href={attachment.signed_url} target="_blank" rel="noreferrer"><img src={attachment.signed_url} alt={`領収書${index + 1}の添付画像`} /></a> : attachment?.signed_url ? <a className="manager-pdf-link" href={attachment.signed_url} target="_blank" rel="noreferrer">PDF領収書を開く</a> : <span>添付画像なし</span>}</div><div className="manager-receipt-check"><div className="receipt-check-heading"><b>領収書 {index + 1}</b><i className={`status-pill ${receipt.status}`}>{applicationStatus([receipt]).label}</i></div><dl><div><dt>添付ファイル</dt><dd>{attachment?.original_filename ?? 'なし'}</dd></div><div><dt>日付</dt><dd>{formatDate(receipt.expense_date)}</dd></div><div><dt>金額</dt><dd>{money(receipt.amount_yen)}</dd></div><div><dt>経費分類</dt><dd>{receipt.category}</dd></div><div><dt>用途</dt><dd>{receipt.purpose}</dd></div></dl></div></article>; })}</section>
           </> : <div className="manager-detail-empty"><h2>申請を選択してください</h2><p>社員別の申請一覧から選ぶと、添付領収書と入力項目を確認できます。</p></div>}
         </aside>

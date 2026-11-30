@@ -10,7 +10,7 @@ const actionText: Record<WorkflowAction, string> = {
   final_approve: '最終承認',
   return: '差戻し',
   reject: '却下',
-  settle: '精算済みにする',
+  settle: '振込完了にする',
 };
 
 export function WorkflowActionForm({ receiptId, action }: { receiptId: string; action: WorkflowAction }) {

@@ -5,6 +5,7 @@ import './application-detail.css';
 import './employee-dashboard.css';
 import './employee-dashboard-overrides.css';
 import './review-reason.css';
+import './manager-workflow.css';
 
 export const metadata: Metadata = {
   title: '経費申請',
