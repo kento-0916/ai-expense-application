@@ -18,5 +18,15 @@
 .application-workflow li.current > span { border-color: #3151d0; background: #3151d0; color: #fff; box-shadow: 0 0 0 4px #e3e9ff; }
 .application-workflow li.done::after { background: #2cad7a; }
 .manager-application-review-detail .application-workflow { margin-top: 16px; }
+.employee-detail-panel .application-workflow { margin: 18px 0 14px; }
+.manager-application-status-grid { margin: 0 0 20px; }
+.manager-admin-content .admin-content { width: min(1120px, 100%); margin: 0 auto; padding: 0 0 48px; }
+.manager-admin-content .page-title { margin: 0 0 24px; }
+.manager-admin-content .page-title > div > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.manager-admin-content .approval-list { margin: 0; }
+.manager-admin-content .approval-list + .approval-list { margin-top: 22px; }
+.manager-nav-link em { display: grid; place-items: center; min-width: 20px; height: 20px; margin-left: auto; padding: 0 5px; border-radius: 99px; background: #dfe7ff; color: #2848c7; font-size: 11px; font-style: normal; }
+.manager-nav-link.active em { background: #fff; color: #2948d8; }
+@media (max-width: 1050px) { .manager-admin-content .admin-content { padding-bottom: 32px; } }
 @media (max-width: 760px) { .application-workflow-heading { display: block; } .application-workflow-heading p { margin-top: 4px; text-align: left; } .application-workflow ol { grid-template-columns: 1fr 1fr; row-gap: 13px; } .application-workflow li:nth-child(2)::after { display: none; } }
 @media (max-width: 480px) { .application-workflow { padding: 12px 10px; } .application-workflow li { grid-template-columns: 22px minmax(0, 1fr); gap: 5px; } .application-workflow li > span { width: 22px; height: 22px; } .application-workflow li b { font-size: 10px; } .application-workflow li small { font-size: 8px; } }

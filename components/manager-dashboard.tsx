@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { Profile } from '@/types/profile';
 import { signOut } from '@/app/dashboard/actions';
 import { ApplicationWorkflow } from '@/components/application-workflow';
+import { ManagerNavigation } from '@/components/manager-navigation';
 
 type Attachment = { original_filename: string; storage_path: string; mime_type: string; signed_url: string | null };
 type Receipt = { id: string; amount_yen: number; expense_date: string; category: string; purpose: string; status: string; receipt_attachments: Attachment[] };
@@ -53,17 +54,7 @@ export function ManagerDashboard({ profile, applications, applicants }: { profil
   };
 
   return <main className="manager-shell">
-    <aside className="manager-nav">
-      <Link className="manager-brand" href="/dashboard"><span aria-hidden>▣</span> 管理者</Link>
-      <nav aria-label="管理者メニュー">
-        <Link className="manager-nav-link active" href="/dashboard"><span aria-hidden>▧</span>経費申請</Link>
-        <Link className="manager-nav-link" href="/admin/applications"><span aria-hidden>☷</span>申請一覧</Link>
-        <Link className="manager-nav-link" href="/admin/approvals"><span aria-hidden>☑</span>承認管理</Link>
-        <Link className="manager-nav-link" href="/admin/account-requests"><span aria-hidden>◷</span>ログイン申請</Link>
-        <Link className="manager-nav-link" href="/admin/reports"><span aria-hidden>▥</span>集計</Link>
-      </nav>
-      <div className="manager-user"><span>{profile.full_name.slice(0, 1)}</span><div><b>{profile.full_name}</b><small>{profile.app_role === 'president' ? '社長' : '経理担当'}</small></div><form action={signOut}><button title="ログアウト" aria-label="ログアウト">↪</button></form></div>
-    </aside>
+    <ManagerNavigation profile={profile} active="applications" />
     <section className="manager-content">
       <header className="manager-header"><h1>経費申請</h1><div><Link className="manager-new-button" href="/applications/new">＋ 新しい申請</Link><Link href="/notifications">通知</Link><form action={signOut}><button>ログアウト</button></form></div></header>
       <div className="manager-layout">

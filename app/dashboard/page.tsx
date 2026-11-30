@@ -5,7 +5,6 @@ import { signOut } from './actions';
 import type { Profile } from '@/types/profile';
 import { deleteDraft, submitApplication } from '@/app/applications/new/actions';
 import { EmployeeDashboard } from '@/components/employee-dashboard';
-import { ManagerDashboard } from '@/components/manager-dashboard';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,19 +41,7 @@ export default async function DashboardPage() {
   const roleName = profile.app_role === 'accounting' ? '経理担当' : profile.app_role === 'president' ? '社長' : '社員';
 
   if (profile.app_role === 'employee') return <EmployeeDashboard profile={profile} applications={applications} />;
-  if (profile.app_role === 'accounting' || profile.app_role === 'president') {
-    const applicationsWithAttachmentUrls = await Promise.all(applications.map(async (application) => ({
-      ...application,
-      expense_receipts: await Promise.all(application.expense_receipts.map(async (receipt) => ({
-        ...receipt,
-        receipt_attachments: await Promise.all((receipt.receipt_attachments ?? []).map(async (attachment) => {
-          const { data: signed } = await supabase.storage.from('expense-receipts').createSignedUrl(attachment.storage_path, 60 * 15);
-          return { ...attachment, signed_url: signed?.signedUrl ?? null };
-        })),
-      }))),
-    })));
-    return <ManagerDashboard profile={profile} applications={applicationsWithAttachmentUrls} applicants={applicants} />;
-  }
+  if (profile.app_role === 'accounting' || profile.app_role === 'president') redirect('/admin/applications');
 
   return (
     <main className="app-shell">
