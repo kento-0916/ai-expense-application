@@ -61,11 +61,11 @@ export function EmployeeDashboard({ profile, applications }: { profile: Profile;
   return <main className="employee-shell">
     <aside className="employee-nav">
       <Link className="employee-brand" href="/dashboard">経費申請</Link>
-      <nav aria-label="社員用メニュー"><Link className="employee-nav-link" href={selected ? `/applications/${selected.id}` : '/applications/new'}><span aria-hidden>▧</span>経費申請</Link><Link className="employee-nav-link active" href="/dashboard#my-applications"><span aria-hidden>☷</span>自分の申請</Link></nav>
+      <nav aria-label="社員用メニュー"><Link className="employee-nav-link" href="/applications/new"><span aria-hidden>▧</span>経費申請</Link><Link className="employee-nav-link active" href="/dashboard#my-applications"><span aria-hidden>☷</span>自分の申請</Link></nav>
       <div className="employee-user"><span>{profile.full_name.slice(0, 1)}</span><div><b>{profile.full_name}</b><small>社員</small></div><form action={signOut}><button aria-label="ログアウト" title="ログアウト">↪</button></form></div>
     </aside>
     <section className="employee-content">
-      <header className="employee-header"><div><p className="eyebrow">MY EXPENSES</p><h1>経費申請</h1></div><Link className="primary employee-new-button" href="/applications/new"><span aria-hidden>＋</span> 新しい申請</Link></header>
+      <header className="employee-header"><div><p className="eyebrow">MY EXPENSES</p><h1>自分の申請</h1></div></header>
       <div className="employee-layout">
         <section className="employee-list-panel" id="my-applications">
           <div className="employee-panel-heading"><div><h2>自分の申請</h2><p>申請を選ぶと、右側で進捗と領収書を確認できます。</p></div><span>{filteredApplications.length}件</span></div>
